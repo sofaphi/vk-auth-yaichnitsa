@@ -4,7 +4,7 @@
 <h1>Подключение VK</h1><p id="status">Загрузка VK ID…</p><button id="login" hidden>Войти через VK</button><p id="token"></p>
 <script src="https://unpkg.com/@vkid/sdk@2.6.10/dist-sdk/umd/index.js"></script>
 <script>
-const redirectUrl = 'https://sofaphi.github.io/bot_betaversiia/';
+const redirectUrl = location.origin + location.pathname;
 const status = document.querySelector('#status');
 const login = document.querySelector('#login');
 try {
@@ -17,7 +17,7 @@ try {
     VKIDSDK.Auth.exchangeCode(query.get('code'), query.get('device_id')).then(result => {
       history.replaceState({}, '', redirectUrl);
       status.textContent = 'Токен получен. Отправьте команду ниже только своему управляющему боту. Не пересылайте её другим людям.';
-      document.querySelector('#token').textContent = '/vk admin ' + result.access_token + ' ' + result.refresh_token + ' ' + query.get('device_id') + ' ' + result.expires_in;
+      document.querySelector('#token').textContent = '/vk admin ' + result.access_token + ' ' + result.refresh_token + ' ' + query.get('device_id') + ' ' + result.expires_in + ' ' + redirectUrl;
     }).catch(error => status.textContent = 'VK отказал в выдаче токена: ' + (error.message || error.code || String(error)));
   } else {
     status.textContent = 'Войдите под аккаунтом администратора сообщества.';
