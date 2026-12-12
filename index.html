@@ -13,6 +13,7 @@ try {
   if (!window.VKIDSDK) throw new Error('SDK VK ID не загрузился');
   // SDK передаёт scope в запрос /authorize при Auth.login().
   VKIDSDK.Config.init({app: 54908082, redirectUrl, scope: requestedScopes});
+  login.onclick = () => VKIDSDK.Auth.login().catch(error => status.textContent = String(error));
   const query = new URLSearchParams(location.search);
   if (query.has('error')) throw new Error(query.get('error_description') || query.get('error'));
   if (query.has('code') && query.has('device_id')) {
@@ -41,7 +42,6 @@ try {
   } else {
     status.textContent = 'Войдите под аккаунтом администратора сообщества. Запрошу права на стену, фото, видео, сообщества и доступ без повторного входа.';
     login.hidden = false;
-    login.onclick = () => VKIDSDK.Auth.login().catch(error => status.textContent = String(error));
   }
 } catch(error) { status.textContent = String(error); }
 </script></html>
