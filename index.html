@@ -39,10 +39,10 @@ login.onclick = async () => {
     const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier));
     sessionStorage.setItem(key, JSON.stringify({verifier, state}));
     const params = new URLSearchParams({
-      client_id: '54908082', app_id: '54908082', redirect_uri: redirect,
+      client_id: '54908082', redirect_uri: redirect,
       response_type: 'code', code_challenge: base64url(new Uint8Array(digest)),
-      code_challenge_method: 's256', scope: 'wall photos video groups offline', state,
-      sdk_type: 'vkid', v: '2.6.10'
+      code_challenge_method: 'S256', scope: 'wall photos video groups offline',
+      prompt: 'consent', state
     });
     location.assign('https://id.vk.ru/authorize?' + params);
   } catch (error) {
