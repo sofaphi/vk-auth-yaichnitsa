@@ -29,7 +29,7 @@ if (query.has('error')) {
     document.querySelector('#command').textContent = '/vk oauth ' + query.get('code') + ' ' + query.get('device_id') + ' ' + saved.verifier + ' ' + saved.state + ' ' + redirect;
   }
 } else {
-  status.textContent = 'Войдите под аккаунтом администратора сообщества.';
+  status.textContent = 'Войдите под аккаунтом администратора сообщества. Запрошу права на стену, фото, видео, сообщества и доступ без повторного входа.';
   login.hidden = false;
 }
 login.onclick = async () => {
@@ -41,7 +41,7 @@ login.onclick = async () => {
     const params = new URLSearchParams({
       client_id: '54908082', app_id: '54908082', redirect_uri: redirect,
       response_type: 'code', code_challenge: base64url(new Uint8Array(digest)),
-      code_challenge_method: 's256', scope: 'wall photos offline', state,
+      code_challenge_method: 's256', scope: 'wall photos video groups offline', state,
       sdk_type: 'vkid', v: '2.6.10'
     });
     location.assign('https://id.vk.ru/authorize?' + params);
